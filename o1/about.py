@@ -2,7 +2,7 @@
 
 ABOUT = {
     "name": "REASON O1 / VIBECODING",
-    "version": "1.0.0",
+    "version": "1.1.0",
     # Creator credits. github_url stays empty until confirmed by the creator.
     "creator_nick": "531620ET · Godmode",
     "creator_github": "ET5131620",

@@ -425,6 +425,53 @@ button.tcard{width:100%;text-align:left;cursor:pointer;font:inherit;color:inheri
 .langs button:focus-visible,.langmenu button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 .intro-lang{margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* storyboard (1.1) */
+.sb-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.sb-grid{grid-template-columns:1fr}}
+.sb-proj{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(10,16,30,.6);color:var(--txt);border-radius:10px;padding:9px 11px;margin-bottom:8px;cursor:pointer;font:inherit}
+.sb-proj.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.sb-proj small{display:block;color:var(--mut);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:6px;vertical-align:middle}
+.sb-dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.sb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.sb-stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(10,16,30,.5)}
+.sb-stats b{display:block;font-family:var(--mono);font-size:20px}
+.sb-stats span{color:var(--mut);font-size:12px}
+.sb-note{border-left:2px solid var(--line);padding:6px 10px;margin:8px 0}
+.sb-note.nova{border-color:var(--amber)}.sb-note.agendada{border-color:var(--cyan)}.sb-note.em{border-color:var(--vio)}.sb-note.feita{border-color:var(--green);opacity:.7}
+.sb-tl{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+.sb-tl li{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.sb-uni{position:relative;height:440px;overflow:hidden}
+.sb-bub{position:absolute;left:50%;top:88%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;border:1px solid var(--c,var(--cyan));background:rgba(10,16,30,.85);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;font:inherit;transform:translate(0,0) scale(.2);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.sb-bub b{font-size:13px;line-height:1.2;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.sb-bub small{color:var(--mut);font-size:11.5px;margin-top:3px}
+.sb-bub:hover{box-shadow:0 0 0 1px var(--c,var(--cyan)),0 0 22px var(--c,var(--cyan))}
+@media (prefers-reduced-motion:reduce){.sb-bub{transition:none}}
+.o1chat{position:fixed;right:18px;bottom:92px;width:min(420px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:16px;background:rgba(8,12,24,.96);backdrop-filter:blur(14px);box-shadow:0 10px 40px -10px rgba(56,225,255,.35);z-index:30}
+.o1chat[hidden]{display:none}
+.o1chat.min .o1c-body,.o1chat.min .o1c-foot{display:none}
+.o1c-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.o1c-head b{flex:1;font-size:14px}
+.o1c-body{overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.o1c-msg{padding:8px 10px;border-radius:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.o1c-msg.me{align-self:flex-end;background:rgba(56,225,255,.12);border:1px solid rgba(56,225,255,.3);max-width:88%}
+.o1c-msg.ai{align-self:flex-start;background:rgba(10,16,30,.8);border:1px solid var(--line);max-width:96%}
+.o1c-msg small{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
+.o1c-foot{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
+.uni{position:relative;height:min(500px,calc(100vh - 320px));min-height:260px;overflow:hidden}
+.uni .ring{position:absolute;left:50%;top:50%;border:1px dashed var(--line);border-radius:50%;animation:o1spin var(--t,60s) linear infinite}
+.uni:hover .ring,.uni:hover .ring .pl{animation-play-state:paused}
+.uni .slot{position:absolute;left:50%;top:50%;width:0;height:0}
+.uni .pl{position:absolute;width:92px;margin:-46px 0 0 -46px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;background:none;border:0;color:var(--txt);font:inherit;animation:o1spin var(--t,60s) linear infinite reverse}
+.uni .pl .ball{width:var(--sz,46px);height:var(--sz,46px);border-radius:50%;border:1px solid var(--c);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.18),rgba(10,16,30,.9) 70%);box-shadow:0 0 18px -4px var(--c);position:relative}
+.uni .pl .moon{position:absolute;right:-9px;top:-6px;width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(120,180,255,.12) 0);border:1px solid var(--c)}
+.uni .pl b{font-size:11.5px;max-width:92px;text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uni .pl small{color:var(--mut);font-size:11px}
+.uni .me{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:1px solid var(--cyan);box-shadow:0 0 30px -6px var(--cyan);background:rgba(10,16,30,.9) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:var(--cyan);cursor:pointer}
+.uni .me-name{position:absolute;left:50%;top:calc(50% + 56px);transform:translateX(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
+@keyframes o1spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.uni .ring,.uni .pl{animation:none}}
+.sb-mic.rec{color:#04101a;background:var(--pink,#ff5fa2);border-color:transparent}
 </style>
 </head>
 <body>
@@ -452,6 +499,7 @@ button.tcard{width:100%;text-align:left;cursor:pointer;font:inherit;color:inheri
       <section class="view" id="v-trends"></section>
       <section class="view" id="v-maker"></section>
       <section class="view" id="v-council"></section>
+      <section class="view" id="v-storyboard"></section>
       <section class="view" id="v-inv"></section>
       <section class="view" id="v-llm"></section>
       <section class="view" id="v-api"></section>
@@ -463,6 +511,13 @@ button.tcard{width:100%;text-align:left;cursor:pointer;font:inherit;color:inheri
   </main>
 </div>
 
+<div class="o1chat" id="o1chat" hidden role="dialog" aria-label="Chat do REASON O1">
+  <div class="o1c-head"><span class="sb-dot on" id="o1cDot"></span><b id="o1cTitle">Chat</b>
+    <button class="btn" id="o1cConn" data-tip="Ligar ou trocar o motor: Claude Code, Codex, ChatGPT, Claude, Gemini, Perplexity.">Ligar motor</button>
+    <button class="btn" id="o1cMin" aria-label="Recolher">–</button><button class="btn" id="o1cX" aria-label="Fechar">×</button></div>
+  <div class="o1c-body" id="o1cBody"></div>
+  <div class="o1c-foot"><button class="btn" id="o1cSave">Guardar conversa</button><button class="btn" id="o1cClear">Limpar</button></div>
+</div>
 <div class="cmd">
   <div id="results"></div>
   <div class="cmd-in">
@@ -487,7 +542,9 @@ button.tcard{width:100%;text-align:left;cursor:pointer;font:inherit;color:inheri
 const TOKEN = "__O1_TOKEN__";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const api = (p, body) => fetch(p, {method: body ? "POST" : "GET", headers: {"X-O1-Token": TOKEN, "Content-Type": "application/json"}, body: body ? JSON.stringify(body) : undefined}).then(r => r.json());
+const api = (p, body) => fetch(p, {method: body ? "POST" : "GET", headers: {"X-O1-Token": TOKEN, "Content-Type": "application/json"}, body: body ? JSON.stringify(body) : undefined}).then(r => {
+  if (r.status === 401) { let t = 0; try { t = +sessionStorage.getItem("o1.re401") || 0; } catch {} if (Date.now() - t > 15000) { try { sessionStorage.setItem("o1.re401", Date.now()); } catch {} location.reload(); } }
+  return r.json(); });
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S = {inv: null, kits: {kits: [], combos: []}, cat: {}, snap: {repos: {}}, st: null, upd: null, gh: {}};
 
@@ -557,6 +614,7 @@ const P = {
   grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
   kit:'<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
   council:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/>',
+  story:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5M7 13h4M7 16h7"/>',
   box:'<path d="M21 8 12 3 3 8l9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
   chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>',
   folder:'<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -629,7 +687,7 @@ const F = (t, s, c) => ({t, s, c});
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2600); }
 async function copy(t, msg = "Copiado. Cola no Claude Code, Codex ou ChatGPT.") { t = T(t); try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); } toast(msg); }
 document.addEventListener("click", e => { const g = e.target.closest("#modal [data-get]"); if (g) itemModal(g.dataset.get); });
-function modal(html) { $("#modalBox").innerHTML = `<button class="close" style="float:right;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer" aria-label="Fechar" data-close>${ic("x", 16)}</button>` + html; $("#modal").classList.add("on"); }
+function modal(html) { $("#modalBox").style.overflowY = ""; $("#modalBox").innerHTML = `<button class="close" style="float:right;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer" aria-label="Fechar" data-close>${ic("x", 16)}</button>` + html; $("#modal").classList.add("on"); }
 function closeModal() { $("#modal").classList.remove("on"); }
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) closeModal(); });
 const ghUrl = r => !r ? "" : r.startsWith("http") ? r : `https://github.com/${r}`;
@@ -658,8 +716,8 @@ const TYPE = {skill: "Skill", mcp: "MCP", cli: "CLI", llm: "LLM", sdk: "SDK", li
 })();
 
 /* ---------- navigation ---------- */
-const NAV = [["overview", "Visão", "grid"], ["kits", "Kits", "kit"], ["trends", "Tendências", "trend"], ["maker", "Criador", "wand"], ["council", "Conselho", "council"], ["inv", "Inventário", "box"], ["llm", "LLMs", "chip"], ["api", "APIs", "router"], ["uso", "Uso", "gauge"],["proj", "Projetos", "folder"], ["learn", "Aprender", "book"], ["set", "Definições", "gear"]];
-const NAV_TIP = {uso: "Quantos tokens gastas, onde e em quê; limites do Codex, saldo do OpenRouter e estado do OmniRoute. Lido no teu PC.", api: "Router de APIs e APIs grátis: um só endereço para muitos modelos, e como o ligar ao Claude Code ou ao Codex.", overview: "O painel geral: o que tens, ligado num só mapa.",kits: "Kit de conjuntos: as melhores skills, MCPs, CLIs e LLMs por objetivo, em 3 (essencial) e 7 (completo), com o que já tens.", trends: "O que a comunidade está a usar agora: repositórios a subir, ferramentas mais faladas e as que andam juntas.", maker: "Cria o teu kit, gera e guarda prompts, e faz o esqueleto de uma skill nova.", council: "Analisa um projeto e diz o que lhe falta.", inv: "Tudo o que está instalado neste PC, e onde.", llm: "Modelos de linguagem: os teus, para descarregar e na nuvem.", proj: "Os teus repositórios e projetos.", learn: "O que é um LLM, um MCP, uma CLI, uma skill, um agente.", set: "Perfil, pastas, atualizações e créditos."};
+const NAV = [["overview", "Visão", "grid"], ["kits", "Kits", "kit"], ["trends", "Tendências", "trend"], ["maker", "Criador", "wand"], ["council", "Conselho", "council"], ["storyboard", "Storyboard", "story"], ["inv", "Inventário", "box"], ["llm", "LLMs", "chip"], ["api", "APIs", "router"], ["uso", "Uso", "gauge"],["proj", "Projetos", "folder"], ["learn", "Aprender", "book"], ["set", "Definições", "gear"]];
+const NAV_TIP = {uso: "Quantos tokens gastas, onde e em quê; limites do Codex, saldo do OpenRouter e estado do OmniRoute. Lido no teu PC.", api: "Router de APIs e APIs grátis: um só endereço para muitos modelos, e como o ligar ao Claude Code ou ao Codex.", overview: "O painel geral: o que tens, ligado num só mapa.",kits: "Kit de conjuntos: as melhores skills, MCPs, CLIs e LLMs por objetivo, em 3 (essencial) e 7 (completo), com o que já tens.", trends: "O que a comunidade está a usar agora: repositórios a subir, ferramentas mais faladas e as que andam juntas.", maker: "Cria o teu kit, gera e guarda prompts, e faz o esqueleto de uma skill nova.", council: "Analisa um projeto e diz o que lhe falta.", storyboard: "O fio de cada projeto: missão, estágios, sessões ligadas (agentes, tokens, horas), o que mudou e as ideias na fila, por texto ou por voz.", inv: "Tudo o que está instalado neste PC, e onde.", llm: "Modelos de linguagem: os teus, para descarregar e na nuvem.", proj: "Os teus repositórios e projetos.", learn: "O que é um LLM, um MCP, uma CLI, uma skill, um agente.", set: "Perfil, pastas, atualizações e créditos."};
 $("#navs").innerHTML = NAV.map(([id, l, i]) => `<button class="nav" data-go="${id}" data-tip="${NAV_TIP[id]}">${ic(i)}<span>${l}</span></button>`).join("");
 const RENDER = {};
 function go(id) { $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + id)); $$(".nav").forEach(n => n.classList.toggle("on", n.dataset.go === id)); (RENDER[id] || (() => {}))(); $("#viewWrap").scrollTop = 0; $("main").scrollTop = 0; history.replaceState(null, "", "#" + id); }
@@ -863,8 +921,9 @@ function openCombo(id, e) {
   $("[data-act=combo-prompt]", $("#sheet")).onclick = () => { const kits = c.kits.map(kitById).filter(Boolean); showPrompt(`Combinação: ${c.nome}`, kits.map(kitPrompt).join("\n\n---\n\n")); };
 }
 function baseDir() { return S.st?.config?.base_dir || "~/REASON_O1"; }
-function installModal(k) {
+function installModal(k, remind) {
   const miss = k.itens.filter(it => !installedFlag(it.n) && it.r && !it.r.startsWith("http"));
+  if (remind === undefined) return vetGate(miss.map(it => it.r), r => installModal(k, r));
   const dir = `${baseDir()}${baseDir().includes("\\") ? "\\" : "/"}09_KITS${baseDir().includes("\\") ? "\\" : "/"}${k.id}`;
   const script = `# REASON O1 · kit "${k.nome}" · descarregar para a pasta local\n# Corre num terminal. Só descarrega código; não instala nem executa nada.\nmkdir "${dir}"\n` + miss.map(it => `git clone --depth 1 https://github.com/${it.r}.git "${dir}${dir.includes("\\") ? "\\" : "/"}${it.r.split("/")[1]}"`).join("\n");
   const ask = `Quero instalar o kit "${k.nome}" do REASON O1 no meu agente (Claude Code ou Codex).\n\nAs ferramentas foram descarregadas para: ${dir}\n\n${miss.map(it => `- ${it.n} (${TYPE[it.t] || it.t}) — ${it.p} — https://github.com/${it.r}`).join("\n")}\n\nPara cada uma:\n1. Lê o README e diz-me em 2 linhas o que faz e o que vai instalar.\n2. Verifica a licença e se pede chaves, login ou pagamento.\n3. Mostra o comando exato (ex.: claude mcp add …, cópia da skill para ~/.claude/skills, npm i …) e espera o meu sim antes de correr.\n4. Depois de instalada, testa com um pedido simples e confirma que funciona.\nNão instales nada que eu não tenha aprovado.`;
@@ -882,8 +941,29 @@ function findItem(name) { for (const k of S.kits.kits || []) { const it = k.iten
 function pairsHtml(it) {
   return `<div class="pairs">${(it.c || []).map(([n, why]) => { const f = findItem(n); return `<button class="pair" data-get="${esc(n)}" style="--c:${f ? f.k.cor : "var(--cyan)"}"><span class="plus">+</span><span><b>${esc(n)}</b><small>${esc(why)}</small></span><span class="go">${ic("dl")}</span></button>`; }).join("")}</div>`;
 }
-function itemModal(name) {
+async function vetGate(repos, then) {
+  repos = [...new Set(repos.filter(r => r && !r.startsWith("http") && r.includes("/")))].slice(0, 6);
+  const remind = `<p class="dim" style="font-size:12px;margin-top:10px">${ic("shield", 14)} Antes de instalar: segurança (portas abertas, permissões, o que o instalador corre), utilidade, viabilidade e se mexe no que já tens.</p>`;
+  if (S.st?.config?.aviso_instalar === false || !repos.length) return then(remind);
+  modal(`<div class="label">Antes de descarregar ou instalar</div><h2 style="margin-top:6px">Faz estas análises primeiro</h2>
+  <ol class="steps"><li><b>Segurança:</b> o que o instalador corre, portas que abre, permissões, chaves que pede, avisos publicados.</li><li><b>Problemas reportados:</b> issues abertas, quem relatou e se foram resolvidas.</li><li><b>Utilidade e viabilidade:</b> o que traz ao teu projeto e o que podes aproveitar do código.</li><li><b>Impacto:</b> se pode estragar o que já está feito. Testa primeiro numa pasta à parte.</li></ol>
+  <div id="vetOut"><div class="scan-line"></div><p class="mut">A ler o GitHub (licença, último commit, issues, avisos de segurança)…</p></div>
+  <label class="check" style="margin-top:12px"><input type="checkbox" id="vetSkip"><span>Não voltar a perguntar (fica só este lembrete visível em cada instalação)</span></label>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="vetGo">${ic("ok", 16)} Já vi, continuar</button><button class="btn" id="vetNo">Cancelar</button></div>`);
+  $("#vetNo").onclick = () => $("#modal").classList.remove("on");
+  $("#vetGo").onclick = async () => { if ($("#vetSkip").checked) { await api("/api/config", {aviso_instalar: false}); S.st = await api("/api/state"); } then(remind); };
+  const vs = await Promise.all(repos.map(r => api("/api/vet?r=" + encodeURIComponent(r)).catch(() => ({repo: r, erro: "sem resposta"}))));
+  if (!$("#vetOut")) return;
+  $("#vetOut").innerHTML = vs.map(v => `<div class="hud" style="margin-top:10px;padding:12px"><b><a href="https://github.com/${esc(v.repo)}" target="_blank" rel="noopener">${esc(v.repo)}</a></b>
+    <div class="mono dim" style="font-size:12px;margin-top:4px">${v.stars != null ? "★ " + v.stars + " · " : ""}${esc(v.licenca || "sem licença")} · último commit ${esc(v.pushed || "?")} · ${v.issues_abertas ?? "?"} issues abertas${v.problemas_total != null ? " · " + v.problemas_total + " sobre segurança/falhas" : ""}</div>
+    ${(v.alertas || []).map(a => `<div style="color:var(--amber);font-size:13px;margin-top:4px">${ic("shield", 14)} ${esc(a)}</div>`).join("")}
+    ${(v.avisos_seguranca || []).map(a => `<div style="font-size:13px;margin-top:4px"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.gravidade || "")} · ${esc(a.t)}</a></div>`).join("")}
+    ${(v.problemas || []).slice(0, 3).map(i => `<div style="font-size:12.5px;margin-top:3px" class="mut">${esc(i.data)} · ${esc(i.estado)} · <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.t)}</a></div>`).join("")}
+    ${v.problemas_erro ? `<div class="dim" style="font-size:12px">${esc(v.problemas_erro)}</div>` : ""}</div>`).join("");
+}
+function itemModal(name, remind) {
   const f = findItem(name); if (!f) return; const {it, k} = f;
+  if (remind === undefined) return vetGate([it.r || ""], r => itemModal(name, r));
   const owner = it.r && !it.r.startsWith("http") && it.r.includes("/") ? it.r.split("/")[0] : "";
   const d = S.gh[it.r] || {}, snap = S.snap.repos?.[it.r] || {}, stars = d.stars ?? snap.stars;
   const zip = owner ? `https://github.com/${it.r}/archive/HEAD.zip` : "";
@@ -897,7 +977,7 @@ function itemModal(name) {
   ${(it.c || []).length ? `<h3>Combina com</h3>${pairsHtml(it)}` : ""}
   <h3 style="margin-top:16px">Instalar no teu agente</h3><textarea rows="8" readonly>${esc(ask)}</textarea>
   <div class="row" style="margin-top:8px"><button class="btn pri" id="cpI">${ic("copy", 16)} Copiar pedido</button>${engineButtons()}</div>
-  <p class="dim" style="font-size:12px;margin-top:12px">Código de terceiros: lê sempre o README e a licença antes de instalar. O REASON O1 nunca executa nada sozinho.</p>`);
+  <p class="dim" style="font-size:12px;margin-top:12px">Código de terceiros: lê sempre o README e a licença antes de instalar. O REASON O1 nunca executa nada sozinho.</p>${remind || ""}`);
   const c = $("#cpC"); if (c) c.onclick = () => copy(clone, "Comando copiado. Cola num terminal.");
   $("#cpI").onclick = () => copy(ask); bindEngines(ask);
   $("#modalBox").scrollTop = 0;
@@ -930,17 +1010,32 @@ RENDER.council = (path) => {
   const projs = S.inv?.projetos || [], root = S.st?.raiz || "", mcp = S.st?.mcp_cmd || "";
   $("#v-council").innerHTML = `<div class="label">Conselho</div><h1>O que o teu projeto precisa</h1>
   <p class="lead">Indica a pasta do projeto. O REASON O1 lê-a (só leitura), faz-lhe um passaporte — missão, stack, ligações — e cruza com o que tens instalado. Depois o teu Claude ou Codex aprofunda com a tua conta, ou copias o prompt para qualquer chat.</p>
-  <div class="hud" style="margin-bottom:16px"><div class="row"><input type="text" id="cPath" list="cList" placeholder="Pasta do projeto, ex.: C:\\dev\\a-minha-app" value="${esc(path || projs[0]?.caminho || "")}" style="flex:1;min-width:240px"><datalist id="cList">${projs.map(p => `<option value="${esc(p.caminho)}">`).join("")}</datalist>
-  <button class="btn pri" id="cGo" data-tip="Lê a pasta (README, manifestos, estrutura) e devolve o passaporte e os kits recomendados. Grátis e local.">${ic("council", 16)} Analisar projeto</button></div><div id="cOut"></div></div>
+  <div class="hud" style="margin-bottom:16px"><div class="row"><input type="text" id="cPath" list="cList" placeholder="Pasta do projeto, ex.: C:\\dev\\a-minha-app" value="${esc(path || SB.path || "")}" style="flex:1;min-width:240px"><datalist id="cList">${projs.map(p => `<option value="${esc(p.caminho)}">`).join("")}</datalist>
+  <button class="btn pri" id="cGo" data-tip="Lê a pasta (README, manifestos, estrutura) e devolve o passaporte e os kits recomendados. Grátis e local.">${ic("council", 16)} Analisar projeto</button></div>
+  <p class="mut" style="font-size:13.5px;margin:12px 0 6px"><b>Faz um upgrade:</b> analisa o teu projeto e a tua sessão para melhorar o resultado.</p>
+  <div class="row"><select id="cSess" style="flex:1;min-width:240px" aria-label="Sessão aberta"><option value="">A procurar sessões abertas…</option></select>
+  <label class="mut" style="font-size:13px;display:flex;gap:6px;align-items:center" data-tip="Fica ligada no Storyboard do projeto: cada varredura volta a ler esta sessão (agentes, tokens, horas, ferramentas)."><input type="checkbox" id="cKeep" checked> Manter ligada</label>
+  <button class="btn" id="cSb" data-tip="Abre o Storyboard deste projeto: missão, estágios, sessões, o que mudou e as ideias na fila.">${ic("story", 16)} Storyboard</button></div><div id="cOut"></div></div>
   <div class="grid g2"><div class="hud"><h3>${ic("plug", 16)} Ligar o REASON O1 ao teu agente (MCP)</h3><p class="mut" style="font-size:13.5px">A forma mais forte: o teu Claude Code ou Codex passa a conhecer o teu inventário, os kits e o passaporte dos projetos — sem chave de API, com a conta que já tens.</p>
   <div class="label" style="margin:10px 0 4px">Claude Code</div><textarea rows="2" readonly id="mcpC">claude mcp add reason-o1 --scope user -- ${esc(mcp)}</textarea>
   <div class="label" style="margin:10px 0 4px">Codex · ~/.codex/config.toml</div><textarea rows="3" readonly id="mcpX">[mcp_servers.reason-o1]\ncommand = "python"\nargs = ["${esc((root + (root.includes("\\") ? "\\" : "/") + "reason_o1.py").replace(/\\/g, "\\\\"))}", "mcp"]</textarea>
   <div class="row" style="margin-top:8px"><button class="btn" id="cpMC">${ic("copy", 16)} Copiar Claude Code</button><button class="btn" id="cpMX">${ic("copy", 16)} Copiar Codex</button></div></div>
   <div class="hud"><h3>${ic("spark", 16)} Como funciona</h3><div class="flow-wrap">${flow([[F("O teu projeto", "pasta local", "#e8f1ff")], [F("REASON O1", "passaporte", "#38e1ff")], [F("18 kits", "sinais", "#8b7bff"), F("Inventário", "o que tens", "#3ddc97")], [F("Claude / Codex", "aprofunda", "#ff5fa2")], [F("Relatório", "08_RELATORIOS", "#ffb547")]], {vertical: true, w: 150})}</div><ol class="steps"><li>Escolhes a pasta do projeto.</li><li>O REASON O1 lê e cria o passaporte (local, grátis).</li><li>Cruza os sinais do projeto com os 18 kits e com o teu inventário.</li><li>Gera o prompt forte do Conselho.</li><li>O teu Claude/Codex aprofunda, dá links e o passo a passo, e guarda o relatório na tua pasta.</li></ol></div></div>`;
   $("#cGo").onclick = runCouncil; $("#cPath").onkeydown = e => { if (e.key === "Enter") runCouncil(); };
+  councilSessions();
+  $("#cSb").onclick = async () => { const c = $("#cPath").value.trim(), sid = $("#cSess").value; if (!c) return toast("Indica a pasta do projeto ou escolhe uma sessão."); if (sid && $("#cKeep").checked) await api("/api/sb/link", {caminho: c, sessao: sid, ligar: true}); SB.path = c; SB.direct = true; go("storyboard"); };
   $("#cpMC").onclick = () => copy($("#mcpC").value, "Comando copiado. Cola num terminal.");
   $("#cpMX").onclick = () => copy($("#mcpX").value, "Bloco copiado. Cola no config.toml do Codex.");
 };
+async function councilSessions() {
+  const mode = S.st?.config?.consent?.sessoes || "";
+  const ss = await api(mode === "todas" ? "/api/sessions" : "/api/sb/light"); if (!$("#cSess") || !Array.isArray(ss)) return;
+  ss.forEach(x => { x.cwd = x.cwd || (/[\\/]/.test(x.pasta || "") ? x.pasta : ""); });
+  const open = ss.filter(s => s.ativa && s.cwd), rest = ss.filter(s => !s.ativa && s.cwd).slice(0, 15);
+  const opt = s => `<option value="${esc(s.id)}" data-cwd="${esc(s.cwd)}">${s.ativa ? "● " : ""}${esc(s.app)} · ${esc(s.titulo || s.pasta)} · ${esc(s.fim)}</option>`;
+  $("#cSess").innerHTML = `<option value="">${open.length ? "Liga a uma sessão aberta (opcional)" : "Sem sessões abertas agora · escolhe uma recente"}</option>${open.length ? `<optgroup label="Abertas agora">${open.map(opt).join("")}</optgroup>` : ""}${rest.length ? `<optgroup label="Recentes">${rest.map(opt).join("")}</optgroup>` : ""}`;
+  $("#cSess").onchange = async e => { const o = e.target.selectedOptions[0]; if (!o?.dataset.cwd) return; $("#cPath").value = o.dataset.cwd; if ($("#cKeep").checked) { await api("/api/sb/link", {caminho: o.dataset.cwd, sessao: o.value, ligar: true}); toast("Sessão ligada ao Storyboard deste projeto."); } };
+}
 async function runCouncil() {
   const path = $("#cPath").value.trim(); if (!path) return toast("Indica a pasta do projeto.");
   $("#cOut").innerHTML = `<div class="scan-line"></div><p class="mut">A ler o projeto…</p>`;
@@ -960,6 +1055,133 @@ async function runCouncil() {
   $("#cpC").onclick = () => copy($("#cPrompt").value);
   $$("[data-ceng]", $("#cOut")).forEach(b => b.onclick = () => runEngine(b.dataset.ceng, $("#cPrompt").value, p.caminho));
   $("#svC").onclick = async () => { const md = `# Passaporte · ${p.nome}\n\n${JSON.stringify({...r, prompt: undefined}, null, 1)}\n\n## Prompt\n\n${$("#cPrompt").value}`; const s = await api("/api/report", {titulo: "passaporte-" + p.nome, markdown: md}); toast(s.guardado ? "Guardado em " + s.guardado : s.erro); };
+}
+
+/* ---------- STORYBOARD ---------- */
+const SB = {path: (() => { try { return localStorage.getItem("o1.sb") || ""; } catch { return ""; } })(), b: null, timer: null, rec: null, voz: false};
+const sbN = n => n >= 1e6 ? (n / 1e6).toFixed(1) + " M" : n >= 1e3 ? Math.round(n / 1e3) + " k" : String(n || 0);
+const shortMcp = m => /^[0-9a-f]{8}-/.test(m) ? "conector " + m.slice(0, 8) : m;
+function sbPermission(next) {
+  const mcpLine = `claude mcp add reason-o1 --scope user -- ${S.st?.mcp_cmd || ""}`;
+  const pr = `Liga esta sessão ao storyboard do REASON O1.\n1. Usa a ferramenta MCP reason-o1 «o1_storyboard_ligar» com a pasta deste projeto (e a missão numa frase, se souberes).\n2. Lê o prompt de foco que ela devolve e segue-o.\n3. No fim de cada passo, regista o que mudou com «o1_storyboard_nota».\nSe a ferramenta não existir, diz-me para correr: ${mcpLine}`;
+  modal(`<div class="label">Storyboard · autorização</div><h2 style="margin-top:6px">Posso ler as tuas sessões?</h2>
+  <p class="mut">Para mapear cada projeto, o REASON O1 lê das sessões do Claude Code, do Codex e do Cursor só números e nomes: pasta, título, datas, tokens, agentes e ferramentas usadas. Nunca o que foi dito. Podes mudar isto nas Definições.</p>
+  <div class="grid" style="gap:10px;margin-top:12px">
+  <button class="btn pri" data-perm="todas">${ic("ok", 16)} Autorizar a leitura de todas as sessões</button>
+  <button class="btn" data-perm="escolhidas">${ic("term", 16)} Só as sessões que eu ligar (no Conselho ou aqui)</button>
+  <button class="btn" data-perm="prompt">${ic("copy", 16)} Prefiro que a própria sessão autorize (prompt + MCP)</button></div>
+  <div id="permOut"></div>`);
+  $$("[data-perm]").forEach(b => b.onclick = async () => {
+    const m = b.dataset.perm; await api("/api/config", {consent: {sessoes: m}}); S.st = await api("/api/state");
+    if (m !== "prompt") { $("#modal").classList.remove("on"); toast(m === "todas" ? "Leitura das sessões autorizada." : "Só as sessões que ligares serão lidas."); return next(); }
+    $("#permOut").innerHTML = `<p class="mut" style="margin-top:12px">Cola isto na sessão aberta. Ela chama o MCP e fica ligada ao storyboard, que passa a atualizar-se sozinho.</p><textarea rows="7" readonly id="permPr">${esc(pr)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" id="permCp">${ic("copy", 16)} Copiar prompt</button></div>`;
+    $("#permCp").onclick = () => copy($("#permPr").value, "Prompt copiado. Cola na sessão aberta.");
+    next();
+  });
+}
+function sbUniverse(rows) {
+  const col = r => r.estado === "finalizado" ? "var(--cyan)" : r.estado === "parado" ? "var(--amber)" : "var(--green)";
+  let foto = ""; try { foto = localStorage.getItem("o1.avatar") || ""; } catch {}
+  const nome = S.st?.config?.owner?.nome || "Tu", ini = nome.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  const list = rows.slice(0, 18), rings = [list.slice(0, 5), list.slice(5, 11), list.slice(11, 18)].filter(r => r.length);
+  const box = 560, base = [130, 200, 262];
+  modal(`<div class="label">Storyboard · universo de projetos</div><h2 style="margin-top:6px">${rows.length} projetos à tua volta</h2><p class="mut" style="font-size:13px"><span style="color:var(--green)">●</span> a avançar · <span style="color:var(--amber)">●</span> parado · <span style="color:var(--cyan)">●</span> finalizado · a lua mostra o que está feito. Passa o rato para parar a órbita; clica num planeta para abrir o storyboard.</p>
+  <div class="uni" id="sbUni">${rings.map((ring, ri) => { const R = base[ri], t = 70 + ri * 35; return `<div class="ring" style="width:${2 * R}px;height:${2 * R}px;margin:${-R}px 0 0 ${-R}px;--t:${t}s;${ri % 2 ? "animation-direction:reverse" : ""}">${ring.map((r, i) => { const ang = 360 * i / ring.length + ri * 20, sz = 34 + Math.min(26, Math.round(Math.sqrt(r.horas || 0) * 4)); return `<div class="slot" style="transform:rotate(${ang}deg) translate(${R}px) rotate(${-ang}deg)"><button class="pl" data-uni="${esc(r.caminho)}" style="--c:${col(r)};--p:${r.progresso};--sz:${sz}px;--t:${t}s;${ri % 2 ? "animation-direction:normal" : ""}" data-tip="${esc((r.missao || r.caminho) + " · " + r.horas + " h · " + sbN(r.tokens) + " tokens")}"><span class="ball"><span class="moon"></span></span><b>${esc(r.nome)}</b><small>${esc(r.estagio_t)} · ${r.progresso}%</small></button></div>`; }).join("")}</div>`; }).join("")}
+  <div class="me" id="uniMe" data-tip="Clica para escolher a tua foto (fica só neste browser)." style="${foto ? `background-image:url('${foto}');color:transparent` : ""}">${esc(ini)}</div><div class="me-name">${esc(nome)}</div></div>
+  <input type="file" id="uniPic" accept="image/*" hidden>`);
+  $("#modalBox").style.overflowY = "hidden";
+  const fit = () => { const u = $("#sbUni"); if (!u) return; const k = Math.min(1, u.clientWidth / box, u.clientHeight / box); $$(".ring", u).forEach(r => r.style.scale = k); };
+  fit();
+  $("#uniMe").onclick = () => $("#uniPic").click();
+  $("#uniPic").onchange = ev => { const f = ev.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 192; const m = Math.min(img.width, img.height); c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 192, 192); const url = c.toDataURL("image/jpeg", .85); try { localStorage.setItem("o1.avatar", url); } catch {} $("#uniMe").style.backgroundImage = `url('${url}')`; $("#uniMe").style.color = "transparent"; }; img.src = URL.createObjectURL(f); };
+  $$(".pl", $("#sbUni")).forEach(b => b.onclick = () => { $("#modal").classList.remove("on"); SB.direct = true; if (curView() !== "storyboard") { SB.path = b.dataset.uni; go("storyboard"); } else { sbOpen(b.dataset.uni); $("#sbBoard")?.scrollIntoView({behavior: "smooth"}); } });
+}
+async function sbOverview() {
+  const o = await api("/api/sb/overview"); if (o.erro || !$("#sbOv")) return;
+  SB.ov = o; const t = o.totais;
+  $("#sbOv").innerHTML = `<div class="row" style="justify-content:space-between"><div class="label">Painel de todos os projetos · ${esc(o.verificado)}</div><div class="row"><button class="btn pri" id="sbUniGo" data-tip="Os projetos abertos espalhados num leque: clica num para ver a fase e a evolução.">${ic("spark", 16)} Universo</button><button class="btn" id="sbPermGo" data-tip="Quem pode ler as sessões: ${esc(o.permissao)}.">${ic("shield", 16)} Autorização</button></div></div>
+  <div class="sb-stats"><div><b>${t.projetos}</b><span>projetos</span></div><div><b>${t.a_avancar}</b><span>a avançar</span></div><div><b>${t.parados}</b><span>parados</span></div><div><b>${t.finalizados}</b><span>finalizados</span></div><div><b>${sbN(t.tokens)}</b><span>tokens</span></div><div><b>${t.horas}</b><span>horas</span></div></div>
+  ${o.conselho.length ? `<div class="label">Conselho de foco</div><ul style="margin:6px 0 10px;padding-left:18px;font-size:14px">${o.conselho.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}<p class="mut" style="font-size:13px;margin:0 0 10px"><b>${esc(o.mote)}</b></p>
+  ${o.projetos.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Projeto</th><th>Fase</th><th>Progresso</th><th>Estado</th><th>Horas</th><th>Tokens</th><th>Prioridade</th></tr></thead><tbody>${o.projetos.map(r => `<tr data-ovp="${esc(r.caminho)}" style="cursor:pointer"><td><span class="sb-dot ${r.abertas ? "on" : ""}"></span><b>${esc(r.nome)}</b></td><td>${esc(r.estagio_t)}</td><td><div class="kbar" style="grid-template-columns:1fr 40px;padding:0"><span class="tr"><i style="width:${r.progresso}%"></i></span><span class="mono dim">${r.progresso}%</span></div></td><td><span class="tag ${r.estado === "parado" ? "no" : "ok"}">${esc(r.estado)}</span></td><td class="mono">${r.horas}</td><td class="mono">${sbN(r.tokens)}</td><td class="mono">${r.prioridade}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Sem projetos ainda: liga uma sessão no Conselho ou autoriza a leitura das sessões.</div>`}`;
+  $("#sbUniGo").onclick = () => sbUniverse(o.projetos);
+  $("#sbPermGo").onclick = () => sbPermission(() => RENDER.storyboard());
+  $$("[data-ovp]").forEach(tr => tr.onclick = () => { sbOpen(tr.dataset.ovp); $("#sbBoard")?.scrollIntoView({behavior: "smooth"}); });
+}
+RENDER.storyboard = async () => {
+  if (!(S.st?.config?.consent?.sessoes) && !SB.asked) { SB.asked = true; return sbPermission(() => RENDER.storyboard()); }
+  $("#v-storyboard").innerHTML = `<div class="label">Storyboard</div><h1>O fio do teu projeto</h1>
+  <p class="lead">Cada projeto com a sua missão, os estágios e as sessões de agentes que trabalham nele: quantos agentes, tokens e horas, o que mudou e as ideias na fila. Atualiza-se sozinho a cada minuto. A memória fica na tua pasta do REASON O1 (10_STORYBOARD), nunca no projeto.</p>
+  <div class="hud" id="sbOv" style="margin-bottom:16px"><div class="scan-line"></div><p class="mut">A juntar o painel de todos os projetos…</p></div>
+  <div class="sb-grid"><div class="hud"><div class="label">Projetos</div><div id="sbList" style="margin-top:10px"><div class="scan-line"></div></div>
+  <div class="row" style="margin-top:6px"><input type="text" id="sbAdd" list="cList" placeholder="Outra pasta…"><button class="btn" id="sbAddGo">${ic("folder", 16)}</button></div></div>
+  <div id="sbBoard"><div class="empty">Escolhe um projeto à esquerda.</div></div></div>`;
+  $("#sbAddGo").onclick = () => { const v = $("#sbAdd").value.trim(); if (v) sbOpen(v); };
+  sbOverview();
+  if (SB.direct) { SB.direct = false; setTimeout(() => $("#sbBoard")?.scrollIntoView({behavior: "smooth"}), 400); }
+  const ps = await api("/api/sb/projects");
+  $("#sbList").innerHTML = Array.isArray(ps) && ps.length ? ps.map(p => `<button class="sb-proj ${p.caminho === SB.path ? "on" : ""}" data-sbp="${esc(p.caminho)}"><span class="sb-dot ${p.ativa ? "on" : ""}"></span><b>${esc(p.nome)}</b>${p.notas_novas ? ` <span class="tag no">${p.notas_novas}</span>` : ""}<small>${esc(p.missao || p.caminho)}</small></button>`).join("") : `<div class="empty">Ainda sem sessões nem storyboards.</div>`;
+  $$("[data-sbp]").forEach(b => b.onclick = () => sbOpen(b.dataset.sbp));
+  if (SB.path) sbOpen(SB.path); else if (ps?.[0]) sbOpen(ps[0].caminho);
+  clearInterval(SB.timer);
+  SB.timer = setInterval(() => { if (curView() !== "storyboard") return clearInterval(SB.timer); const a = document.activeElement; if (a && /TEXTAREA|INPUT|SELECT/.test(a.tagName) && $("#v-storyboard").contains(a)) return; if (($("#sbIdea")?.value || "").trim()) return; sbOpen(SB.path, true); sbOverview(); }, 60000);
+};
+async function sbOpen(path, quiet) {
+  SB.path = path; try { localStorage.setItem("o1.sb", path); } catch {}
+  $$("[data-sbp]").forEach(b => b.classList.toggle("on", b.dataset.sbp === path));
+  if (!quiet) $("#sbBoard").innerHTML = `<div class="hud"><div class="scan-line"></div><p class="mut">A varrer o projeto e as sessões…</p></div>`;
+  const b = await api("/api/sb/board?p=" + encodeURIComponent(path));
+  if (b.erro) return $("#sbBoard").innerHTML = `<div class="hud"><p style="color:var(--red)">${esc(b.erro)}</p></div>`;
+  SB.b = b; sbDraw();
+}
+function sbDraw() {
+  const b = SB.b, t = b.totais, est = Object.fromEntries(b.estagios.map(e => [e.id, e.t]));
+  const tl = [...b.historico.map(h => ({at: h.at, txt: h.texto, k: "storyboard"})), ...b.commits.map(c => ({at: c.at, txt: c.texto, k: c.id}))].sort((x, y) => y.at.localeCompare(x.at)).slice(0, 60);
+  const notas = b.notas.slice().reverse();
+  $("#sbBoard").innerHTML = `<div class="hud"><div class="label">Missão · o objetivo principal</div><h2 style="margin:6px 0 4px">${esc(b.nome)}</h2>
+    <textarea id="sbMis" rows="2" placeholder="Numa frase: o que é, para quem e o resultado final.">${esc(b.missao)}</textarea>
+    <input type="text" id="sbObj" style="margin-top:8px" placeholder="Objetivo desta fase (opcional)" value="${esc(b.objetivo)}">
+    <div class="row" style="margin-top:8px"><button class="btn" id="sbMisGo">${ic("dl", 16)} Guardar missão</button>${b.storyboard_reason_one ? `<span class="tag ok" data-tip="${esc(b.storyboard_reason_one)}">tem storyboard do REASON ONE</span>` : ""}<span class="mono dim" style="margin-left:auto">${b.analisando ? "a analisar o projeto em segundo plano… · " : ""}varrido ${esc(b.verificado)}</span></div>
+    <div class="label" style="margin-top:14px">Estágio em curso</div><div class="subtabs" style="margin-top:6px">${b.estagios.map(e => `<button class="pill ${e.id === b.estagio ? "on" : ""}" data-sbst="${e.id}" data-tip="${esc(e.d)}">${esc(e.t)}</button>`).join("")}</div>
+    <div class="sb-stats"><div><b>${t.sessoes}</b><span>sessões · ${t.abertas} abertas</span></div><div><b>${t.agentes}</b><span>agentes</span></div><div><b>${sbN(t.tokens)}</b><span>tokens (+${sbN(t.tokens_cache)} em cache)</span></div><div><b>${t.horas}</b><span>horas de trabalho</span></div><div><b>${t.mensagens}</b><span>respostas</span></div></div>
+    <div class="row"><button class="btn pri" id="sbPr" data-tip="O prompt de foco: missão, estágio, o que mudou, a fila e as regras para não se perder. Cola na sessão ligada ou pede ao motor que faça a varredura.">${ic("copy", 16)} Prompt de foco</button>${engineButtons().replace(/data-eng/g, "data-sbeng")}<button class="btn" id="sbRe">${ic("search", 16)} Varrer agora</button></div></div>
+
+  <div class="hud" style="margin-top:16px"><h3>${ic("spark", 16)} Ideia, pedido ou melhoria</h3><p class="mut" style="font-size:13.5px">Escreve ou dita. Fica gravada, entra na fila do seu estágio e a sessão ligada lê-a (MCP <span class="mono">o1_storyboard</span>).</p>
+    <textarea id="sbIdea" rows="3" placeholder="Ex.: melhorar o slide 3 com a referência do site X; botão de exportar PDF…"></textarea>
+    <div class="row" style="margin-top:8px"><select id="sbIdSt" style="width:auto">${b.estagios.map(e => `<option value="${e.id}" ${e.id === b.estagio ? "selected" : ""}>${esc(e.t)}</option>`).join("")}</select>
+    <select id="sbIdQ" style="width:auto"><option value="depois">No seu estágio</option><option value="paralelo">Em paralelo</option><option value="agora">Agora</option><option value="mais tarde">Mais tarde</option></select>
+    <button class="btn sb-mic" id="sbMic" data-tip="Ditar por voz (Chrome ou Edge). Clica outra vez para parar.">${ic("agent", 16)} Ditar</button><button class="btn pri" id="sbIdGo">${ic("dl", 16)} Guardar ideia</button></div></div>
+
+  <div class="grid g2" style="margin-top:16px"><div class="hud"><h3>Fila por estágio</h3>${notas.length ? b.estagios.map(e => { const ns = notas.filter(n => n.estagio === e.id); return ns.length ? `<div class="label" style="margin-top:10px">${esc(e.t)}</div>` + ns.map(n => `<div class="sb-note ${n.estado.split(" ")[0]}"><div>${esc(n.texto)}</div><div class="mono dim" style="font-size:12px">${esc(n.at)} · ${esc(n.origem)} · ${esc(n.quando)} · <b>${esc(n.estado)}</b>
+      ${n.estado === "nova" ? `<button class="btn" data-sbn="${n.id}" data-to="agendada">Agendar</button>` : ""}${n.estado === "agendada" ? `<button class="btn" data-sbn="${n.id}" data-to="em curso">Em curso</button>` : ""}${n.estado === "em curso" ? `<button class="btn" data-sbn="${n.id}" data-to="feita">Feita</button>` : ""}</div></div>`).join("") : ""; }).join("") : `<div class="empty">Sem ideias ainda.</div>`}</div>
+  <div class="hud"><h3>Histórico das transformações</h3><ul class="sb-tl">${tl.map(x => `<li><span class="mono dim">${esc(x.at)}</span><span>${x.k === "storyboard" ? "" : `<span class="mono dim">${esc(x.k)}</span> `}${esc(x.txt)}</span></li>`).join("") || `<li><span></span><span class="dim">Sem commits nem registos.</span></li>`}</ul></div></div>
+
+  <div class="hud" style="margin-top:16px;overflow-x:auto"><h3>${ic("term", 16)} Sessões neste projeto</h3>${b.sessoes.length ? `<table><thead><tr><th>Ligada</th><th>Sessão</th><th>Agentes</th><th>Tokens</th><th>Horas</th><th>Ferramentas</th></tr></thead><tbody>${b.sessoes.map(s => `<tr><td><input type="checkbox" data-sbl="${esc(s.id)}" ${s.ligada ? "checked" : ""}></td><td><span class="sb-dot ${s.ativa ? "on" : ""}"></span><b>${esc(s.titulo || s.pasta)}</b><div class="mono dim">${esc(s.app)} · ${esc(s.inicio)} → ${esc(s.fim)}${s.ramo ? " · " + esc(s.ramo) : ""}</div></td><td class="mono">${s.agentes}</td><td class="mono">${sbN(s.tokens_in + s.tokens_out)}</td><td class="mono">${s.horas}</td><td class="mono dim" style="font-size:12px">${esc(Object.keys(s.ferramentas).slice(0, 6).join(", "))}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">Nenhuma sessão do Claude Code ou do Codex correu nesta pasta nos últimos 45 dias.</div>`}</div>
+
+  <div class="grid g2" style="margin-top:16px"><div class="hud"><h3>Em uso</h3><dl class="passport"><dt>Motores</dt><dd>${esc(b.usados.apps.join(", ") || "—")}</dd><dt>Modelos</dt><dd>${esc(b.usados.modelos.join(", ") || "—")}</dd><dt>MCP</dt><dd>${esc(b.usados.mcp.map(shortMcp).join(", ") || "—")}</dd><dt>Skills</dt><dd>${esc(b.usados.skills.join(", ") || "—")}</dd><dt>Mais usadas</dt><dd class="mono" style="font-size:12px">${esc(Object.entries(b.usados.ferramentas).map(([k, v]) => k + " " + v).join(" · ") || "—")}</dd></dl></div>
+  <div class="hud"><h3>Podia estar a usar</h3>${b.podia_usar.length ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">${b.podia_usar.map(x => `<li><b>${esc(x.nome)}</b> <span class="dim">· ${esc(x.kit)}</span>${x.porque ? `<div class="mut">${esc(x.porque)}</div>` : ""}</li>`).join("")}</ul>` : `<div class="empty">Tens o essencial dos kits que este projeto pede.</div>`}${b.lacunas.length ? `<div class="label" style="margin-top:12px">Lacunas</div><ul style="margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13.5px">${b.lacunas.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div></div>
+  <p class="mono dim" style="margin-top:10px;font-size:12px">Memória: ${esc(b.memoria)}</p>`;
+  const P0 = b.caminho;
+  $("#sbMisGo").onclick = async () => { const r = await api("/api/sb/mission", {caminho: P0, missao: $("#sbMis").value, objetivo: $("#sbObj").value}); toast(r.erro || "Missão guardada."); sbOpen(P0, true); };
+  $$("[data-sbst]").forEach(x => x.onclick = async () => { const r = await api("/api/sb/stage", {caminho: P0, estagio: x.dataset.sbst}); toast(r.erro || "Estágio atualizado."); sbOpen(P0, true); });
+  $$("[data-sbn]").forEach(x => x.onclick = async () => { const r = await api("/api/sb/note/update", {caminho: P0, id: x.dataset.sbn, estado: x.dataset.to}); if (r.erro) toast(r.erro); sbOpen(P0, true); });
+  $$("[data-sbl]").forEach(x => x.onchange = async () => { await api("/api/sb/link", {caminho: P0, sessao: x.dataset.sbl, ligar: x.checked}); toast(x.checked ? "Sessão ligada." : "Sessão desligada."); });
+  $("#sbIdGo").onclick = async () => { const r = await api("/api/sb/note", {caminho: P0, texto: $("#sbIdea").value, origem: SB.voz ? "voz" : "texto", estagio: $("#sbIdSt").value, quando: $("#sbIdQ").value}); if (r.erro) return toast(r.erro); SB.voz = false; $("#sbIdea").value = ""; toast("Ideia guardada na fila de " + est[r.estagio] + "."); sbOpen(P0, true); };
+  $("#sbMic").onclick = sbVoice;
+  $("#sbRe").onclick = async () => { $("#sbBoard").style.opacity = .6; const nb = await api("/api/sb/board?refresh=1&p=" + encodeURIComponent(P0)); $("#sbBoard").style.opacity = 1; if (!nb.erro) { SB.b = nb; sbDraw(); toast("Varrido."); } };
+  const prompt = async () => (await api("/api/sb/prompt", {caminho: P0})).prompt || "";
+  $("#sbPr").onclick = async () => copy(await prompt(), "Prompt de foco copiado. Cola na sessão ligada.");
+  $$("[data-sbeng]").forEach(x => x.onclick = async () => runEngine(x.dataset.sbeng, await prompt(), P0));
+  if (b.analisando) setTimeout(() => { if (curView() === "storyboard" && SB.path === P0 && !($("#sbIdea")?.value || "").trim()) sbOpen(P0, true); }, 15000);
+}
+function sbVoice() {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, btn = $("#sbMic");
+  if (!R) return toast("O ditado por voz precisa do Chrome ou do Edge.");
+  if (SB.rec) { SB.rec.stop(); return; }
+  const r = new R(); r.lang = ({pt: "pt-PT", en: "en-US", es: "es-ES", fr: "fr-FR"})[L.lang] || "pt-PT"; r.continuous = true; r.interimResults = false;
+  r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) { const ta = $("#sbIdea"); ta.value = (ta.value ? ta.value.trimEnd() + " " : "") + e.results[i][0].transcript.trim(); SB.voz = true; } };
+  r.onend = () => { SB.rec = null; btn?.classList.remove("rec"); };
+  r.onerror = e => toast(e.error === "not-allowed" ? "Autoriza o microfone no browser." : "O ditado parou: " + e.error);
+  SB.rec = r; btn.classList.add("rec"); r.start(); toast("A ouvir… clica outra vez para parar.");
 }
 
 /* ---------- INVENTORY ---------- */
@@ -1201,6 +1423,42 @@ function skillBuilder() {
 }
 
 /* ---------- SETTINGS ---------- */
+async function accountsDraw() {
+  const a = await api("/api/accounts"); const box = $("#sAcc"); if (!box || a.erro) return;
+  const row = (on, nome, sub, btns) => `<tr><td><span class="sb-dot ${on ? "on" : ""}"></span><b>${nome}</b><div class="mono dim" style="font-size:12px">${sub}</div></td><td style="text-align:right;white-space:nowrap">${btns}</td></tr>`;
+  const ia = a.ia, gh = a.github, sb = a.supabase;
+  box.innerHTML = `<h3>${ic("plug", 16)} Contas ligadas</h3><p class="mut" style="font-size:13px">Podes ter várias ao mesmo tempo: uma de IA para dar força às pesquisas e ao Conselho, o GitHub para pesquisar e publicar, o Supabase para os teus projetos. O login faz-se sempre no próprio serviço: a tua senha nunca passa pelo REASON O1.</p>
+  <div style="overflow-x:auto"><table><tbody>
+  ${row(ia.claude, "Claude Code", ia.claude ? "instalado · a tua conta Claude" : "não instalado", ia.claude ? `<button class="btn" data-acc="claude">Ligar</button>` : `<a class="btn" href="https://claude.com/claude-code" target="_blank" rel="noopener">Obter</a>`)}
+  ${row(ia.codex, "Codex", ia.codex ? "instalado · a tua conta ChatGPT" : "não instalado", ia.codex ? `<button class="btn" data-acc="codex">Ligar</button>` : `<a class="btn" href="https://github.com/openai/codex" target="_blank" rel="noopener">Obter</a>`)}
+  ${row(true, "IA na web", esc(ia.web.join(" · ")) + " · com a tua sessão no browser", `<button class="btn" id="accWeb">Escolher</button>`)}
+  ${row(!!gh.utilizador, "GitHub", gh.utilizador ? "ligado como " + esc(gh.utilizador) : gh.cli ? "GitHub CLI instalado, sem sessão" : "falta o GitHub CLI (gh)", gh.cli ? `<button class="btn" data-acc="github">${gh.utilizador ? "Trocar" : "Ligar"}</button>` : `<button class="btn" data-accinst="github">Instalar</button>`)}
+  ${row(sb.ligado, "Supabase", sb.ligado ? "ligado neste PC" : sb.cli ? "pronto para ligar (npx supabase)" : "precisa do Node.js", sb.cli ? `<button class="btn" data-acc="supabase">${sb.ligado ? "Trocar" : "Ligar"}</button>` : `<a class="btn" href="${esc(sb.url)}" target="_blank" rel="noopener">Guia</a>`)}
+  ${Object.entries(a.em_breve).map(([k, t]) => row(false, k === "google" ? "Google" : "Redes sociais", esc(t), `<span class="tag no">em breve</span>`)).join("")}
+  </tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="accChk">${ic("refresh", 16)} Verificar</button>${gh.utilizador ? `<button class="btn pri" id="accPub">${ic("ext", 16)} Publicar no GitHub</button>` : ""}</div><div id="accOut"></div>`;
+  $$("[data-acc]", box).forEach(b => b.onclick = async () => { const r = await api("/api/accounts/connect", {conta: b.dataset.acc}); toast(r.texto || r.erro); });
+  $$("[data-accinst]", box).forEach(b => b.onclick = () => vetGate([gh.repo], remind => modal(`<div class="label">Instalar o GitHub CLI</div><h2 style="margin-top:6px">Ferramenta oficial do GitHub</h2><p class="mut">Corre num terminal e volta aqui para «Ligar».</p><textarea rows="2" readonly id="ghInst">${esc(gh.winget)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" id="ghCp">Copiar comando</button><a class="btn" href="${esc(gh.url)}" target="_blank" rel="noopener">${ic("ext", 16)} Página oficial</a></div>${remind || ""}`) || ($("#ghCp") && ($("#ghCp").onclick = () => copy($("#ghInst").value, "Comando copiado. Corre-o num terminal.")))));
+  $("#accWeb").onclick = connectModal;
+  $("#accChk").onclick = () => { box.innerHTML = `<h3>${ic("plug", 16)} Contas ligadas</h3><div class="scan-line"></div>`; accountsDraw(); };
+  const pub = $("#accPub"); if (pub) pub.onclick = publishModal;
+}
+async function publishModal() {
+  const items = await api("/api/github/publishable");
+  modal(`<div class="label">Publicar no GitHub</div><h2 style="margin-top:6px">Partilhar uma skill ou um kit teu</h2><p class="mut">Cria um repositório na tua conta GitHub com a pasta escolhida. O README leva a nota «Feito com REASON O1 / VibeCoding».</p>
+  ${Array.isArray(items) && items.length ? `<div class="field"><label>O que publicar</label><select id="pubSel">${items.map(i => `<option value="${esc(i.caminho)}" data-n="${esc(i.nome)}">${esc(i.tipo)} · ${esc(i.nome)}</option>`).join("")}</select></div>
+  <div class="field"><label>Nome do repositório</label><input type="text" id="pubName" value="${esc(items[0].nome)}"></div>
+  <label class="check"><input type="checkbox" id="pubPub" checked><span>Público (qualquer pessoa vê)</span></label>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="pubGo">${ic("ext", 16)} Publicar</button></div><div id="pubOut"></div>` : `<div class="empty">Ainda não tens skills nem kits na tua pasta do REASON O1. Cria-os no Criador.</div>`}`);
+  if (!$("#pubGo")) return;
+  $("#pubSel").onchange = e => { $("#pubName").value = e.target.selectedOptions[0].dataset.n; };
+  $("#pubGo").onclick = async () => {
+    if (!confirm(`Vou criar o repositório «${$("#pubName").value}» na tua conta GitHub${$("#pubPub").checked ? " (público)" : " (privado)"} e enviar a pasta. Continuar?`)) return;
+    $("#pubOut").innerHTML = `<div class="scan-line"></div>`;
+    const r = await api("/api/github/publish", {caminho: $("#pubSel").value, nome: $("#pubName").value, publico: $("#pubPub").checked});
+    $("#pubOut").innerHTML = r.ok ? `<p>Publicado: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>` : `<p style="color:var(--red)">${esc(r.erro || r.texto)}</p>`;
+  };
+}
 RENDER.set = () => {
   const c = S.st?.config || {}, A = S.st?.about || {}, u = S.upd || {};
   $("#v-set").innerHTML = `<div class="label">Definições</div><h1>Perfil, pastas e atualizações</h1><p class="lead">Fica tudo neste PC, em <span class="mono">~/.reason-o1/config.json</span>. Nada é enviado.</p>
@@ -1209,15 +1467,16 @@ RENDER.set = () => {
   <div class="field"><label>Onde guardas projetos (uma por linha)</label><textarea id="sRoots" rows="4">${esc((c.project_roots || []).join("\n"))}</textarea></div>
   <div class="label" style="margin:6px 0">O que pode ler</div>${[["ferramentas", "Apps, skills, MCP, CLIs e modelos instalados"], ["projetos", "Repositórios git nas pastas de projetos"], ["conversas", "Quantas conversas guardadas existem (nunca o conteúdo)"], ["uso", "Números de uso (tokens) do Claude Code e do Codex — nunca o conteúdo"]].map(([k, l]) => `<label class="check"><input type="checkbox" data-cons="${k}" ${(k === "uso" ? c.consent?.[k] === true : c.consent?.[k] !== false) ? "checked" : ""}><span>${l}</span></label>`).join("")}
   <div class="row" style="margin-top:10px"><button class="btn pri" id="sSave">Guardar</button><button class="btn" id="sMk" data-tip="Cria a pasta-base com as subpastas numeradas por categoria.">${ic("folder", 16)} Criar estrutura de pastas</button></div></div>
-  <div><div class="hud" style="margin-bottom:16px"><h3>${ic("refresh", 16)} Atualizações</h3><div class="row"><span class="chip"><i class="dot ${u.estado === "nova" ? "new" : u.estado === "atual" ? "ok" : "warn"}"></i>${esc(updText(u))}</span><span class="mono dim">v${esc(A.version)}</span></div>
+  <div><div class="hud" id="sAcc" style="margin-bottom:16px"><h3>${ic("plug", 16)} Contas ligadas</h3><div class="scan-line"></div></div><div class="hud" style="margin-bottom:16px"><h3>${ic("refresh", 16)} Atualizações</h3><div class="row"><span class="chip"><i class="dot ${u.estado === "nova" ? "new" : u.estado === "atual" ? "ok" : "warn"}"></i>${esc(updText(u))}</span><span class="mono dim">v${esc(A.version)}</span></div>
   <p class="mut" style="font-size:13.5px">${esc(u.texto || "")}</p>
   <div class="row">${u.estado === "nova" ? `<button class="btn pri" id="sApply">${ic("dl", 16)} Atualizar agora para ${esc(u.ultima)}</button>` : ""}${u.url ? `<a class="btn" href="${esc(u.url)}" target="_blank" rel="noopener">${ic("ext", 16)} Notas da versão</a>` : ""}${u.pagina ? `<a class="btn" href="${esc(u.pagina)}" target="_blank" rel="noopener">${ic("ext", 16)} Página oficial</a>` : ""}<button class="btn" id="sUpd">Verificar agora</button></div>
-  <label class="check" style="margin-top:12px"><input type="checkbox" id="sAuto" ${c.auto_update !== false ? "checked" : ""}><span><b>Atualizar sozinho</b><br><span class="mut" style="font-size:12.5px">Sempre que abre (e a cada 6 h), instala a versão nova do repositório oficial, guarda uma cópia da anterior e reinicia.</span></span></label>
+  <label class="check" style="margin-top:12px"><input type="checkbox" id="sAuto" ${c.atualizar === "auto" ? "checked" : ""}><span><b>Atualizar sozinho</b><br><span class="mut" style="font-size:12.5px">Sempre que abre (e a cada 6 h), instala a versão nova do repositório oficial, guarda uma cópia da anterior e reinicia.</span></span></label>
   ${S.st?.ultima_atualizacao ? `<p class="dim" style="font-size:12px">Última atualização: ${esc(S.st.ultima_atualizacao.de)} → ${esc(S.st.ultima_atualizacao.para)} em ${esc(S.st.ultima_atualizacao.quando)} · cópia em <span class="mono">${esc(S.st.ultima_atualizacao.copia)}</span></p>` : ""}
   <p class="dim" style="font-size:12px">Só do repositório oficial, por HTTPS. As tuas definições e pastas nunca são tocadas.</p></div>
   <div class="hud"><h3>Sobre</h3><p class="mut" style="font-size:13.5px">REASON O1 / VIBECODING é grátis e de código aberto (MIT): uma forma de gratidão e de contribuir para a comunidade, e uma antevisão do REASON ONE, que chega em meados de dezembro.</p>
   <div class="row" style="margin-bottom:12px"><button class="btn" id="sIntro">${ic("play", 16)} Ver a apresentação</button><button class="btn" id="sTerms">Termo de responsabilidade</button><button class="btn" id="sPack">${ic("dl", 16)} Pacote de arranque</button></div>
   <dl class="passport"><dt>Criado por</dt><dd>${creditLink()}</dd><dt>Repositório</dt><dd>${A.repo ? `<a href="https://github.com/${esc(A.repo)}" target="_blank" rel="noopener">${esc(A.repo)}</a>` : "em breve"}</dd><dt>REASON ONE</dt><dd>${A.reason_one_url ? `<a href="${esc(A.reason_one_url)}" target="_blank" rel="noopener">${esc(A.reason_one_url)}</a>` : esc(A.reason_one_status)}</dd><dt>Pasta do programa</dt><dd class="mono" style="font-size:12px;overflow-wrap:anywhere" title="${esc(S.st?.raiz)}">${esc(S.st?.raiz_curta || S.st?.raiz)}</dd></dl></div></div></div>`;
+  accountsDraw();
   $("#sSave").onclick = () => saveSettings(false); $("#sMk").onclick = () => saveSettings(true);
   $("#sUpd").onclick = async () => { S.upd = await api("/api/update"); drawChips(); RENDER.set(); toast(updText(S.upd)); };
   $("#sAuto").onchange = async e => { await api("/api/config", {auto_update: e.target.checked}); S.st = await api("/api/state"); toast(e.target.checked ? "Atualização automática ligada." : "Atualização automática desligada."); };
@@ -1249,34 +1508,103 @@ function drawChips() {
 }
 
 /* ---------- command bar ---------- */
+const ENGINES = {
+  claude: {n: "Claude Code", k: "cli", tip: "a tua conta do Claude Code, neste PC, só leitura", login: "claude  (depois /login)"},
+  codex: {n: "Codex", k: "cli", tip: "a tua conta do Codex (ChatGPT), neste PC, só leitura", login: "codex login"},
+  chatgpt: {n: "ChatGPT (web)", k: "web", url: q => "https://chatgpt.com/?q=" + encodeURIComponent(q), home: "https://chatgpt.com/"},
+  claudeai: {n: "Claude (web)", k: "web", url: q => "https://claude.ai/new?q=" + encodeURIComponent(q), home: "https://claude.ai/"},
+  perplexity: {n: "Perplexity (web)", k: "web", url: q => "https://www.perplexity.ai/search?q=" + encodeURIComponent(q), home: "https://www.perplexity.ai/"},
+  gemini: {n: "Gemini (web)", k: "web", url: () => "https://gemini.google.com/app", home: "https://gemini.google.com/", paste: true},
+};
+const CHAT = {log: (() => { try { return JSON.parse(localStorage.getItem("o1.chat") || "[]"); } catch { return []; } })(), busy: false};
+const chatSave = () => { try { localStorage.setItem("o1.chat", JSON.stringify(CHAT.log.slice(-60))); } catch {} };
+function chatDraw() {
+  const box = $("#o1cBody"); if (!box) return;
+  box.innerHTML = CHAT.log.length ? CHAT.log.map(m => `<div class="o1c-msg ${m.r}">${esc(m.t)}<small>${esc(m.who || "")} · ${esc(m.at || "")}</small></div>`).join("") + (CHAT.busy ? `<div class="o1c-msg ai"><div class="scan-line"></div>A perguntar a ${esc(CHAT.busy)}…<small>pode demorar um pouco</small></div>` : "")
+    : `<div class="mut" style="font-size:13px">Escreve na barra em baixo e escolhe o motor. O REASON O1 junta o contexto do programa (o que tens instalado, os teus projetos, as definições) e o motor responde aqui.</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function chatOpen() { $("#o1chat").hidden = false; $("#o1chat").classList.remove("min"); chatDraw(); }
+function chatPush(r, t, who) { CHAT.log.push({r, t, who, at: new Date().toLocaleTimeString().slice(0, 5)}); chatSave(); chatDraw(); }
+function engineLabel() { const m = $("#cmdMode")?.value; return ENGINES[m]?.n || "Pesquisar"; }
+async function programContext() {
+  const inv = S.inv || {}, ov = SB.ov || await api("/api/sb/overview").catch(() => null);
+  return {programa: `REASON O1 ${S.st?.about?.version || ""}`, pasta_do_programa: S.st?.raiz, vista_atual: curView(),
+    apps: (inv.apps || []).filter(a => a.instalado).map(a => a.nome), clis: (inv.clis || []).filter(c => c.instalado).map(c => c.nome),
+    mcp: (inv.mcp || []).map(m => m.nome).slice(0, 40), skills: (inv.skills || []).length, modelos_locais: (inv.modelos || []).map(m => m.nome).slice(0, 10),
+    projetos: (ov?.projetos || []).slice(0, 12).map(p => ({nome: p.nome, fase: p.estagio_t, progresso: p.progresso, estado: p.estado, horas: p.horas})),
+    definicoes: {pastas_de_projetos: S.st?.config?.project_roots, atualizar: S.st?.config?.atualizar, leitura_de_sessoes: S.st?.config?.consent?.sessoes || "por definir"}};
+}
+async function askEngine(q) {
+  const mode = $("#cmdMode").value, E = ENGINES[mode]; if (!E) return;
+  $("#o1cTitle").textContent = "Chat · " + E.n; chatOpen(); chatPush("me", q, "tu → " + E.n);
+  const ctx = await programContext();
+  const prompt = `És o assistente dentro do REASON O1 / VibeCoding (painel local de IA). Responde em português de Portugal, curto e prático, com passos quando for preciso.\nPergunta do utilizador: ${q}\n\nContexto do programa (JSON):\n${JSON.stringify(ctx)}\n\nSe precisares de ver o código ou as definições do programa, estão na pasta ${ctx.pasta_do_programa} (só leitura). Não alteres nada.`;
+  if (E.k === "web") {
+    const short = `${q}\n\n(Contexto: REASON O1 · ${JSON.stringify({apps: ctx.apps, projetos: ctx.projetos.slice(0, 6)}).slice(0, 1200)})`;
+    if (E.paste) await copy(short, `Prompt copiado. Cola no ${E.n}.`);
+    window.open(E.url(short), "_blank", "noopener");
+    return chatPush("ai", `Abri o ${E.n} na tua conta, com a pergunta${E.paste ? " (copiada: cola-a lá)" : ""}. A resposta fica lá; se quiseres, cola-a aqui e guardo-a na conversa.`, E.n);
+  }
+  if (!S.st?.engines?.[mode]) return chatPush("ai", `${E.n} não está instalado ou ligado neste PC. Usa «Ligar motor» para ver como ligar a tua conta.`, "REASON O1");
+  CHAT.busy = E.n; chatDraw();
+  const r = await api("/api/ask", {motor: mode, prompt, cwd: ctx.pasta_do_programa}).catch(e => ({erro: String(e)}));
+  CHAT.busy = false; chatPush("ai", r.erro || r.resposta || "(sem texto)", E.n + " · " + E.tip);
+}
+function connectModal() {
+  const e = S.st?.engines || {};
+  modal(`<div class="label">Ligar motor</div><h2 style="margin-top:6px">Com que conta queres falar?</h2><p class="mut">A barra e o chat usam a conta que já tens. No PC, o Claude Code e o Codex respondem aqui dentro, só a ler. Na web, abro o site na tua conta com a pergunta.</p>
+  <div style="overflow-x:auto"><table><tbody>${Object.entries(ENGINES).map(([k, E]) => `<tr><td><span class="sb-dot ${E.k === "web" || e[k] ? "on" : ""}"></span><b>${esc(E.n)}</b><div class="mono dim">${E.k === "cli" ? (e[k] ? "instalado · " + esc(E.tip) : "não instalado neste PC") : "na web, com a tua sessão no browser"}</div></td>
+  <td>${E.k === "cli" ? (e[k] ? `<button class="btn" data-cpl="${esc(E.login)}">Copiar login</button>` : "") : `<a class="btn" href="${E.home}" target="_blank" rel="noopener">Abrir conta</a>`} <button class="btn pri" data-useng="${k}">Usar</button></td></tr>`).join("")}</tbody></table></div>
+  <p class="dim" style="font-size:12px;margin-top:10px">O REASON O1 nunca vê a tua senha: o login faz-se no próprio motor. Perguntas ao Claude Code e ao Codex contam para os limites da tua subscrição.</p>`);
+  $$("[data-cpl]").forEach(b => b.onclick = () => copy(b.dataset.cpl, "Comando copiado. Corre-o num terminal."));
+  $$("[data-useng]").forEach(b => b.onclick = () => { $("#cmdMode").value = b.dataset.useng; try { localStorage.setItem("o1.eng", b.dataset.useng); } catch {} $("#modal").classList.remove("on"); $("#o1cTitle").textContent = "Chat · " + engineLabel(); chatOpen(); toast("Ligado a " + engineLabel() + "."); });
+}
 function setupCmd() {
   const e = S.st?.engines || {};
-  $("#cmdMode").innerHTML = `<option value="find">Pesquisar</option>${e.claude ? `<option value="claude">Perguntar ao Claude</option>` : ""}${e.codex ? `<option value="codex">Perguntar ao Codex</option>` : ""}<option value="copy">Copiar prompt</option>`;
+  $("#cmdMode").innerHTML = `<option value="find">Pesquisar</option><optgroup label="Neste PC (a tua conta)">${["claude", "codex"].map(k => `<option value="${k}">${e[k] ? "" : "○ "}Perguntar ao ${ENGINES[k].n}</option>`).join("")}</optgroup><optgroup label="Na web (a tua conta)">${["chatgpt", "claudeai", "gemini", "perplexity"].map(k => `<option value="${k}">${ENGINES[k].n}</option>`).join("")}</optgroup><option value="copy">Copiar prompt</option>`;
+  try { const last = localStorage.getItem("o1.eng"); if (last && ENGINES[last]) $("#cmdMode").value = last; } catch {}
   const inp = $("#cmdInput"), res = $("#results");
+  const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const find = () => {
-    const q = inp.value.trim().toLowerCase(); if ($("#cmdMode").value !== "find" || q.length < 2) return res.classList.remove("on");
-    const hits = [];
-    for (const k of S.kits.kits) { if ((k.nome + k.resumo).toLowerCase().includes(q)) hits.push({h: `${ic(k.icon, 18)}<b>Kit · ${esc(k.nome)}</b><span class="mut">${esc(k.resumo.slice(0, 80))}</span>`, a: ev => openKit(k.id, ev)});
-      for (const it of k.itens) if ((it.n + it.p + (it.r || "")).toLowerCase().includes(q)) hits.push({h: `<span class="t-type">${TYPE[it.t] || it.t}</span><b>${esc(it.n)}</b><span class="mut">${esc(it.p)} · ${esc(k.nome)}</span>${installedFlag(it.n) ? `<span class="tag ok">já tens</span>` : ""}`, a: ev => openKit(k.id, ev)}); }
-    for (const s of S.inv?.skills || []) if ((s.nome + s.desc).toLowerCase().includes(q)) hits.push({h: `<span class="t-type">Skill</span><b>${esc(s.nome)}</b><span class="mut">${esc(s.onde)}</span><span class="tag ok">instalada</span>`, a: () => { invTab = "skills"; go("inv"); $("#invQ").value = s.nome; $("#invQ").dispatchEvent(new Event("input")); }});
-    for (const m of S.inv?.mcp || []) if (m.nome.toLowerCase().includes(q)) hits.push({h: `<span class="t-type">MCP</span><b>${esc(m.nome)}</b><span class="mut">${esc(m.onde)}</span>`, a: () => { invTab = "mcp"; go("inv"); }});
-    for (const l of LEARN) if ((l.t + l.what).toLowerCase().includes(q)) hits.push({h: `${ic("book", 18)}<b>Aprender · ${l.t}</b><span class="mut">${esc(l.s)}</span>`, a: ev => { go("learn"); openLearn(l.id, ev); }});
-    res.innerHTML = hits.length ? hits.slice(0, 30).map((x, i) => `<div class="res" data-i="${i}">${x.h}</div>`).join("") : `<div class="res mut">Nada encontrado. Experimenta "Perguntar ao Claude".</div>`;
-    res._hits = hits; res.classList.add("on");
+    const raw = inp.value.trim(); if ($("#cmdMode").value !== "find" || raw.length < 2) return res.classList.remove("on");
+    const words = norm(raw).split(/\s+/).filter(w => w.length > 2), hits = [];
+    const score = txt => { const t = norm(txt); return words.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0); };
+    const add = (txt, h, a) => { const sc = score(txt); if (sc) hits.push({sc, h, a}); };
+    const views = NAV.map(([id, l]) => [id, l, NAV_TIP[id] || ""]);
+    for (const [id, l, tip] of views) add(l + " " + tip, `${ic("grid", 18)}<b>Ir para · ${esc(l)}</b><span class="mut">${esc(tip.slice(0, 90))}</span>`, () => go(id));
+    for (const p of SB.ov?.projetos || []) add(p.nome + " " + p.missao + " projeto projetos sessao sessoes " + p.estado, `${ic("story", 18)}<b>Projeto · ${esc(p.nome)}</b><span class="mut">${esc(p.estagio_t)} · ${p.progresso}% · ${esc(p.estado)}</span>`, () => { SB.path = p.caminho; SB.direct = true; go("storyboard"); });
+    for (const k of S.kits.kits) { add(k.nome + " " + k.resumo, `${ic(k.icon, 18)}<b>Kit · ${esc(k.nome)}</b><span class="mut">${esc(k.resumo.slice(0, 80))}</span>`, ev => openKit(k.id, ev));
+      for (const it of k.itens) add(it.n + " " + it.p + " " + (it.r || ""), `<span class="t-type">${TYPE[it.t] || it.t}</span><b>${esc(it.n)}</b><span class="mut">${esc(it.p)} · ${esc(k.nome)}</span>${installedFlag(it.n) ? `<span class="tag ok">já tens</span>` : ""}`, ev => openKit(k.id, ev)); }
+    for (const sk of S.inv?.skills || []) add(sk.nome + " " + sk.desc, `<span class="t-type">Skill</span><b>${esc(sk.nome)}</b><span class="mut">${esc(sk.onde)}</span><span class="tag ok">instalada</span>`, () => { invTab = "skills"; go("inv"); $("#invQ").value = sk.nome; $("#invQ").dispatchEvent(new Event("input")); });
+    for (const m of S.inv?.mcp || []) add(m.nome, `<span class="t-type">MCP</span><b>${esc(m.nome)}</b><span class="mut">${esc(m.onde)}</span>`, () => { invTab = "mcp"; go("inv"); });
+    for (const l of LEARN) add(l.t + " " + l.what, `${ic("book", 18)}<b>Aprender · ${l.t}</b><span class="mut">${esc(l.s)}</span>`, ev => { go("learn"); openLearn(l.id, ev); });
+    hits.sort((x, y) => y.sc - x.sc);
+    const best = Object.keys(ENGINES).find(k => ENGINES[k].k === "cli" && e[k]) || "chatgpt";
+    const askRow = {h: `${ic("agent", 18)}<b>Perguntar ao ${esc(ENGINES[best].n)}</b><span class="mut">«${esc(raw.slice(0, 60))}» · responde no chat, com o contexto do programa</span>`, a: () => { $("#cmdMode").value = best; askEngine(raw); }};
+    const list = [askRow, ...hits.slice(0, 29)];
+    res.innerHTML = list.map((x, i) => `<div class="res" data-i="${i}">${x.h}</div>`).join("") + (hits.length ? "" : `<div class="res mut">Nada no programa com estas palavras. A primeira linha pergunta ao motor.</div>`);
+    res._hits = list; res.classList.add("on");
   };
   inp.oninput = find;
   res.onclick = ev => { const r = ev.target.closest(".res[data-i]"); if (r) { res._hits[r.dataset.i].a(ev); res.classList.remove("on"); } };
-  const goCmd = () => {
-    const q = inp.value.trim(), mode = $("#cmdMode").value; if (!q) return;
+  const goCmd = async () => {
+    const q = inp.value.trim(), mode = $("#cmdMode").value; if (!q) return toast("Escreve uma pesquisa ou uma pergunta.");
     if (mode === "find") return find();
-    const ctx = S.inv ? `\n\nContexto do meu PC (REASON O1): ${JSON.stringify({apps: (S.inv.apps || []).filter(a => a.instalado).map(a => a.nome), mcp: (S.inv.mcp || []).map(m => m.nome), skills: (S.inv.skills || []).length, clis: (S.inv.clis || []).filter(c => c.instalado).map(c => c.nome)})}` : "";
-    const prompt = q + ctx;
-    if (mode === "copy") return copy(prompt);
-    runEngine(mode, prompt);
+    if (mode === "copy") { const ctx = await programContext(); return copy(q + "\n\nContexto do programa: " + JSON.stringify(ctx)); }
+    inp.value = ""; res.classList.remove("on"); askEngine(q);
   };
   $("#cmdGo").onclick = goCmd; inp.onkeydown = ev => { if (ev.key === "Enter") goCmd(); };
-  $("#cmdMode").onchange = find;
+  $("#cmdMode").onchange = () => { try { localStorage.setItem("o1.eng", $("#cmdMode").value); } catch {} $("#o1cTitle").textContent = "Chat · " + engineLabel(); find(); };
   document.addEventListener("click", ev => { if (!ev.target.closest(".cmd")) res.classList.remove("on"); });
+  $("#o1cTitle").textContent = "Chat · " + engineLabel();
+  $("#o1cConn").onclick = connectModal;
+  $("#o1cMin").onclick = () => $("#o1chat").classList.toggle("min");
+  $("#o1cX").onclick = () => { $("#o1chat").hidden = true; };
+  $("#o1cClear").onclick = () => { CHAT.log = []; chatSave(); chatDraw(); };
+  $("#o1cSave").onclick = async () => { const md = CHAT.log.map(m => `**${m.r === "me" ? "Eu" : m.who}** (${m.at})\n\n${m.t}`).join("\n\n---\n\n"); const r = await api("/api/report", {titulo: "chat-reason-o1", markdown: md}); toast(r.guardado ? "Guardado em " + r.guardado : r.erro); };
+  if (CHAT.log.length) { $("#o1chat").hidden = false; $("#o1chat").classList.add("min"); chatDraw(); }
+  if (!SB.ov) api("/api/sb/overview").then(o => { if (!o.erro) SB.ov = o; }).catch(() => {});
 }
 
 /* ---------- TRENDS: what the community uses now ---------- */
@@ -1545,7 +1873,7 @@ function wizard() {
     () => `<h2>Quem és? <span class="tag">opcional</span></h2><p class="mut">Só para te tratar pelo nome. Fica neste PC e podes saltar: carrega em Seguinte.</p><div class="field"><label>Nome</label><input type="text" id="wN" value="${esc(c.owner.nome)}"></div><div class="field"><label>Email (opcional)</label><input type="email" id="wM" value="${esc(c.owner.email)}"></div>`,
     () => `<h2>Onde guardo tudo?</h2><p class="mut">Uma pasta-base, com subpastas por categoria: ${Object.values(S.st.pastas).map(p => `<span class="mono">${p}</span>`).join(" ")}</p><div class="field"><label>Pasta-base</label><input type="text" id="wB" value="${esc(c.base_dir)}"></div><div class="field"><label>Onde guardas os teus projetos (uma por linha)</label><textarea id="wR" rows="3">${esc(c.project_roots.join("\n"))}</textarea></div>`,
     () => `<h2>O que posso ler?</h2><p class="mut">Só leio nomes, contagens e datas. Nunca chaves, variáveis de ambiente nem o conteúdo das conversas.</p>${[["ferramentas", "Apps, skills, MCP, CLIs e modelos instalados"], ["projetos", "Repositórios git nas tuas pastas de projetos"], ["conversas", "Quantas conversas guardadas tens (não o conteúdo)"]].map(([k, l]) => `<label class="check"><input type="checkbox" data-w="${k}" ${c.consent[k] !== false ? "checked" : ""}><span>${l}</span></label>`).join("")}
-       <label class="check"><input type="checkbox" id="wAuto" ${c.auto_update !== false ? "checked" : ""}><span><b>Manter-me sempre atualizado</b> — ao abrir, instala a versão nova do repositório oficial (com cópia de segurança).</span></label>`,
+       <label class="check"><input type="checkbox" id="wAuto" ${c.atualizar === "auto" ? "checked" : ""}><span><b>Manter-me sempre atualizado</b> — ao abrir, instala a versão nova do repositório oficial (com cópia de segurança).</span></label>`,
     () => `<h2>Termo de responsabilidade</h2><p class="mut">O REASON O1 é aberto e existe para ajudar. Lê os 8 pontos: são curtos.</p>${termsHtml()}
        <label class="check" style="margin-top:12px"><input type="checkbox" id="wT" ${c._termos ? "checked" : ""}><span>Li e aceito. Sei que o programa só aconselha e que a segurança do que instalo é responsabilidade minha.</span></label>`,
     () => `<h2>Pacote de arranque</h2><p class="mut">O que eu instalaria primeiro para trabalhares com fluidez, gastares menos tokens e errares menos. Já vêm marcados os essenciais; nada é instalado sem ti — no fim recebes os comandos e o pedido para o teu agente.</p>
@@ -1576,7 +1904,15 @@ function wizard() {
   if (!S.st.config.setup_done) intro(wizard);
   else if (!S.st.config.termos) termsModal();
   const checkUpd = async () => { S.upd = await api("/api/update").catch(() => null); drawChips();
-    if (S.upd?.estado === "nova" && S.st?.config?.auto_update !== false) doUpdate(); };
+    if (S.upd?.estado !== "nova") return;
+    if (S.st?.config?.atualizar === "auto") return doUpdate();
+    let seen = ""; try { seen = localStorage.getItem("o1.updAsk") || ""; } catch {}
+    if (seen === S.upd.ultima) return; try { localStorage.setItem("o1.updAsk", S.upd.ultima); } catch {}
+    modal(`<div class="label">Atualização disponível</div><h2 style="margin-top:6px">REASON O1 ${esc(S.upd.ultima)}</h2><p class="mut">Tens a ${esc(S.st.about.version)}. A nova versão vem do repositório oficial e fica uma cópia de segurança da atual.</p>
+    ${S.upd.notas ? `<div class="answer" style="max-height:220px;overflow:auto">${esc(S.upd.notas)}</div>` : ""}
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="updYes">${ic("dl", 16)} Instalar agora</button>${S.upd.url ? `<a class="btn" href="${esc(S.upd.url)}" target="_blank" rel="noopener">${ic("ext", 16)} Ver no GitHub</a>` : ""}<button class="btn" id="updNo">Mais tarde</button></div>`);
+    $("#updYes").onclick = () => { $("#modal").classList.remove("on"); doUpdate(); };
+    $("#updNo").onclick = () => { $("#modal").classList.remove("on"); toast("Fica no chip do topo e nas Definições."); }; };
   const lu = S.st.ultima_atualizacao; if (lu && lu.para === S.st.about.version) setTimeout(() => toast(`Atualizado para a versão ${lu.para}.`), 900);
   checkUpd(); setInterval(checkUpd, 6 * 3600 * 1000);
 })();

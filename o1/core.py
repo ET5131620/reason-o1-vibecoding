@@ -28,7 +28,7 @@ SKIP_DIRS = {"node_modules", ".git", "__pycache__", ".venv", "venv", "dist", "bu
 
 FOLDERS = {
     "skills": "01_SKILLS", "mcp": "02_MCP", "cli": "03_CLI", "agentes": "04_AGENTES", "llm": "05_LLM",
-    "projetos": "06_PROJETOS", "prompts": "07_PROMPTS", "relatorios": "08_RELATORIOS", "kits": "09_KITS",
+    "projetos": "06_PROJETOS", "prompts": "07_PROMPTS", "relatorios": "08_RELATORIOS", "kits": "09_KITS", "storyboard": "10_STORYBOARD",
 }
 
 DEFAULT_CONFIG = {
@@ -36,8 +36,12 @@ DEFAULT_CONFIG = {
     "owner": {"nome": "", "email": ""},
     "base_dir": str(HOME / "REASON_O1"),
     "project_roots": [str(p) for p in (HOME / "Documents", HOME / "Projects", HOME / "dev", HOME / "source" / "repos", HOME / "Desktop") if p.exists()],
-    "consent": {"ferramentas": True, "projetos": True, "conversas": True},
+    "consent": {"ferramentas": True, "projetos": True, "conversas": True, "sessoes": ""},
     "auto_update": True,
+    # "perguntar": a new version is announced with its notes and installed only after a yes; "auto": installed on start
+    "atualizar": "perguntar",
+    # before any download or install, show the safety checklist (False = keep only a short reminder in view)
+    "aviso_instalar": True,
 }
 
 
@@ -64,7 +68,9 @@ def load_config() -> dict:
 def save_config(patch: dict) -> dict:
     cfg = load_config()
     # "termos": data em que a pessoa aceitou o termo de responsabilidade (texto em TERMOS.md)
-    allowed = {"setup_done", "owner", "base_dir", "project_roots", "consent", "auto_update", "termos"}
+    allowed = {"setup_done", "owner", "base_dir", "project_roots", "consent", "auto_update", "termos", "atualizar", "aviso_instalar"}
+    if isinstance(patch.get("auto_update"), bool) and "atualizar" not in patch:  # the old switch now means auto / ask
+        patch = {**patch, "atualizar": "auto" if patch["auto_update"] else "perguntar"}
     for k, v in patch.items():
         if k not in allowed:
             continue
@@ -72,6 +78,8 @@ def save_config(patch: dict) -> dict:
             cfg[k].update({kk: vv for kk, vv in v.items() if isinstance(vv, (str, bool))})
         elif k == "project_roots" and isinstance(v, list):
             cfg[k] = [str(x) for x in v if isinstance(x, str) and x.strip()][:20]
+        elif k == "atualizar":
+            cfg[k] = v if v in ("auto", "perguntar") else "perguntar"
         elif isinstance(v, (str, bool)):
             cfg[k] = v
     APP_DIR.mkdir(parents=True, exist_ok=True)

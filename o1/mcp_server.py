@@ -8,10 +8,20 @@ from __future__ import annotations
 import json
 import sys
 
-from . import core, studio, trends
+from . import core, storyboard, studio, trends
 from .about import ABOUT
 
 TOOLS = [
+    {"name": "o1_storyboard", "description": "Storyboard de um projeto: missão, estágio atual, sessões de agentes ligadas (tokens, horas, agentes), ferramentas em uso, o que podia usar, commits e ideias na fila. Com prompt=true devolve o prompt de foco para esta sessão. Só leitura.",
+     "inputSchema": {"type": "object", "properties": {"caminho": {"type": "string", "description": "pasta do projeto"}, "prompt": {"type": "boolean"}}, "required": ["caminho"]}},
+    {"name": "o1_storyboard_nota", "description": "Regista no storyboard do projeto uma ideia, pedido ou o que mudou neste passo. Fica na memória do REASON O1 (10_STORYBOARD), nunca na pasta do projeto. estagio: missao, estrutura, interface, logica, base, qualidade, publicar. quando: agora, paralelo, depois, mais tarde.",
+     "inputSchema": {"type": "object", "properties": {"caminho": {"type": "string"}, "texto": {"type": "string"}, "estagio": {"type": "string"}, "quando": {"type": "string"}}, "required": ["caminho", "texto"]}},
+    {"name": "o1_storyboard_ligar", "description": "A sessão em curso autoriza o REASON O1 a ler as suas sessões (só números e nomes) e liga-se ao storyboard do projeto: a partir daqui o storyboard atualiza-se sozinho. Chama no início do trabalho com a pasta do projeto. Devolve o prompt de foco.",
+     "inputSchema": {"type": "object", "properties": {"caminho": {"type": "string", "description": "pasta do projeto (a pasta onde a sessão trabalha)"}, "missao": {"type": "string", "description": "a missão numa frase, se ainda não existir"}}, "required": ["caminho"]}},
+    {"name": "o1_painel", "description": "Painel de todos os projetos com storyboard: fase, progresso, sessões, tokens, horas e o conselho de foco (o que acabar primeiro, o que está parado).",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "o1_sessoes", "description": "Sessões recentes do Claude Code e do Codex neste PC: pasta, título, abertas ou não, tokens, horas e agentes. Só números e nomes, nunca o conteúdo.",
+     "inputSchema": {"type": "object", "properties": {"abertas": {"type": "boolean", "description": "true = só as abertas agora"}}}},
     {"name": "o1_inventario", "description": "Resumo do que está instalado neste PC: apps de IA, skills, MCP, CLIs, modelos locais, agentes, projetos. Só leitura.",
      "inputSchema": {"type": "object", "properties": {"detalhe": {"type": "boolean", "description": "true devolve as listas completas"}}}},
     {"name": "o1_kits", "description": "Lista os kits necessários (conjuntos de skills, MCPs, CLIs e LLMs por objetivo).",
@@ -75,6 +85,22 @@ def call(name: str, args: dict):
             return studio.prompt_save(str(args.get("titulo", "")), str(args.get("texto", "")), str(args.get("tags", "")))
         q = str(args.get("q", "")).lower()
         return [p for p in studio.prompts_list() if not q or q in (p["titulo"] + p["tags"] + p["texto"]).lower()][:30]
+    if name == "o1_storyboard":
+        c = str(args.get("caminho", ""))
+        return {"prompt": storyboard.focus_prompt(c)} if args.get("prompt") else storyboard.board(c)
+    if name == "o1_storyboard_nota":
+        return storyboard.add_note(str(args.get("caminho", "")), str(args.get("texto", ""))[:4000], "agente", str(args.get("estagio", "")), str(args.get("quando", "depois")))
+    if name == "o1_storyboard_ligar":
+        c = str(args.get("caminho", ""))
+        storyboard.authorize(c, "sessão (MCP)")
+        if str(args.get("missao", "")).strip() and not storyboard.load(c).get("missao"):
+            storyboard.set_mission(c, str(args["missao"]))
+        return {"ligado": True, "prompt": storyboard.focus_prompt(c)}
+    if name == "o1_painel":
+        return storyboard.overview()
+    if name == "o1_sessoes":
+        ss = storyboard.sessions()
+        return [x for x in ss if x["ativa"]] if args.get("abertas") else ss[:60]
     if name == "o1_skill_criar":
         return studio.skill_create(str(args.get("nome", "")), str(args.get("descricao", "")), [str(x) for x in args.get("passos", [])], str(args.get("quando", "")))
     raise ValueError(f"Ferramenta desconhecida: {name}")
@@ -105,7 +131,7 @@ def serve():
                 ver = (req.get("params") or {}).get("protocolVersion") or "2025-06-18"
                 result = {"protocolVersion": ver, "capabilities": {"tools": {}},
                           "serverInfo": {"name": "reason-o1", "version": ABOUT["version"]},
-                          "instructions": "REASON O1 / VIBECODING: inventário local de IA, kits e conselho por projeto. Só lê, exceto o1_guardar_relatorio, o1_kit_guardar, o1_prompts (guardar) e o1_skill_criar, que escrevem só nas pastas do REASON O1. Ajuda a escolher kits, gerar e guardar prompts e criar skills."}
+                          "instructions": "REASON O1 / VIBECODING: inventário local de IA, kits e conselho por projeto. Só lê, exceto o1_guardar_relatorio, o1_storyboard_nota, o1_kit_guardar, o1_prompts (guardar) e o1_skill_criar, que escrevem só nas pastas do REASON O1. Ajuda a escolher kits, gerar e guardar prompts e criar skills."}
             elif method == "tools/list":
                 result = {"tools": TOOLS}
             elif method == "tools/call":

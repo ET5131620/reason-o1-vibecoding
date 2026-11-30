@@ -23,9 +23,10 @@ import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import urllib.parse
 from urllib.parse import parse_qs, urlparse
 
-from o1 import core, studio, trends, updater, usage
+from o1 import accounts, core, storyboard, studio, trends, updater, usage
 from o1.about import ABOUT
 
 UI = core.ROOT / "ui"
@@ -94,6 +95,53 @@ def gh_readme(repo: str) -> dict:
         if blank < 2:
             out.append(line.rstrip())
     return {"texto": "\n".join(out).strip()[:2600]}
+
+
+def vet_repo(repo: str) -> dict:
+    """What to check before downloading third-party code: facts, reported problems and security advisories.
+    Public GitHub data only, cached for a day. It informs; the decision stays with the person."""
+    key = "vet:" + repo
+    with _gh_lock:
+        hit = (core.load_json(GH_CACHE, {}) or {}).get(key)
+        if hit and time.time() - hit.get("_t", 0) < 86400:
+            return hit
+    facts = gh_repo(repo)
+    out = {"repo": repo, **{k: v for k, v in facts.items() if not k.startswith("_")}, "problemas": [], "avisos_seguranca": []}
+    try:
+        d = http_json(f"https://api.github.com/repos/{repo}")
+        out["issues_abertas"] = d.get("open_issues_count")
+    except Exception:
+        pass
+    try:
+        q = urllib.parse.quote(f"repo:{repo} is:issue security OR vulnerability OR crash OR malware")
+        d = http_json(f"https://api.github.com/search/issues?q={q}&sort=created&order=desc&per_page=5")
+        out["problemas"] = [{"t": (i.get("title") or "")[:140], "url": i.get("html_url"), "estado": i.get("state"),
+                             "data": (i.get("created_at") or "")[:10]} for i in d.get("items", [])[:5]]
+        out["problemas_total"] = d.get("total_count")
+    except Exception:
+        out["problemas_erro"] = "A pesquisa de issues do GitHub não respondeu (limite de pedidos?)."
+    try:
+        d = http_json(f"https://api.github.com/repos/{repo}/security-advisories?per_page=5")
+        out["avisos_seguranca"] = [{"t": (a.get("summary") or "")[:140], "gravidade": a.get("severity"), "url": a.get("html_url")} for a in (d or [])[:5]]
+    except Exception:
+        pass
+    alertas = []
+    if out.get("arquivado"):
+        alertas.append("Repositório arquivado: já não é mantido.")
+    if out.get("pushed") and out["pushed"] < time.strftime("%Y-%m-%d", time.localtime(time.time() - 180 * 86400)):
+        alertas.append(f"Sem commits desde {out['pushed']} (mais de 6 meses).")
+    if not out.get("licenca"):
+        alertas.append("Sem licença declarada: não é claro o que podes fazer com o código.")
+    if out["avisos_seguranca"]:
+        alertas.append(f"{len(out['avisos_seguranca'])} aviso(s) de segurança publicados.")
+    out["alertas"] = alertas
+    out["_t"] = time.time()
+    with _gh_lock:
+        cache = core.load_json(GH_CACHE, {}) or {}
+        cache[key] = out
+        core.APP_DIR.mkdir(parents=True, exist_ok=True)
+        GH_CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    return out
 
 
 def check_update() -> dict:
@@ -232,6 +280,23 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(studio.prompts_list())
             if u.path == "/api/cookbook":
                 return self._json(studio.cookbook_status())
+            if u.path == "/api/sessions":
+                return self._json(storyboard.sessions(bool(q.get("refresh"))))
+            if u.path == "/api/accounts":
+                return self._json(accounts.status())
+            if u.path == "/api/github/publishable":
+                return self._json(accounts.publishable())
+            if u.path == "/api/sb/overview":
+                return self._json(storyboard.overview())
+            if u.path == "/api/sb/light":
+                return self._json(storyboard.light_sessions())
+            if u.path == "/api/vet":
+                r = q.get("r", "")
+                return self._json(vet_repo(r) if REPO_RE.match(r) else {"erro": "repo inválido"})
+            if u.path == "/api/sb/projects":
+                return self._json(storyboard.projects())
+            if u.path == "/api/sb/board":
+                return self._json(storyboard.board(q.get("p", ""), bool(q.get("refresh"))))
         except Exception as e:
             return self._json({"erro": str(e)}, 500)
         return self._json({"erro": "rota desconhecida"}, 404)
@@ -273,6 +338,24 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(studio.cookbook_clone())
             if u.path == "/api/trends/prompt":
                 return self._json({"prompt": trends.research_prompt(str(b.get("tema", "")))})
+            if u.path == "/api/sb/mission":
+                return self._json(storyboard.set_mission(str(b.get("caminho", "")), str(b.get("missao", "")), str(b.get("objetivo", ""))))
+            if u.path == "/api/sb/stage":
+                return self._json(storyboard.set_stage(str(b.get("caminho", "")), str(b.get("estagio", ""))))
+            if u.path == "/api/sb/note":
+                return self._json(storyboard.add_note(str(b.get("caminho", "")), str(b.get("texto", ""))[:4000], str(b.get("origem", "texto")), str(b.get("estagio", "")), str(b.get("quando", "depois"))))
+            if u.path == "/api/sb/note/update":
+                return self._json(storyboard.update_note(str(b.get("caminho", "")), str(b.get("id", "")), str(b.get("estado", "")), str(b.get("estagio", "")), str(b.get("quando", ""))))
+            if u.path == "/api/sb/link":
+                return self._json(storyboard.link_session(str(b.get("caminho", "")), str(b.get("sessao", "")), bool(b.get("ligar", True))))
+            if u.path == "/api/accounts/connect":
+                return self._json(accounts.connect(str(b.get("conta", ""))))
+            if u.path == "/api/github/publish":
+                return self._json(accounts.publish(str(b.get("caminho", "")), str(b.get("nome", "")), bool(b.get("publico", True))))
+            if u.path == "/api/sb/authorize":
+                return self._json(storyboard.authorize(str(b.get("caminho", "")), "painel"))
+            if u.path == "/api/sb/prompt":
+                return self._json({"prompt": storyboard.focus_prompt(str(b.get("caminho", "")))})
             if u.path == "/api/report":
                 return self._json({"guardado": core.save_report(str(b.get("titulo", "relatorio")), str(b.get("markdown", "")))})
         except ValueError as e:
@@ -292,8 +375,8 @@ def restart(httpd):
 
 def startup_update():
     """On every launch: if the official repo has a newer release and auto-update is on, install it and relaunch."""
-    if not ABOUT.get("repo") or not core.load_config().get("auto_update", True):
-        return False
+    if not ABOUT.get("repo") or core.load_config().get("atualizar", "perguntar") != "auto":
+        return False  # by default a new version is announced in the panel and installed only after a yes
     info = updater.check(timeout=6)
     if info.get("estado") != "nova":
         return False
@@ -327,6 +410,7 @@ def serve(open_browser=True, want_port=8731):
     if not httpd:
         sys.exit("Não encontrei uma porta livre entre 8731 e 8740.")
     threading.Thread(target=updater.sync, daemon=True).start()
+    threading.Thread(target=storyboard.loop, daemon=True).start()  # session map + continuous storyboard updates
     url = f"http://127.0.0.1:{PORT}/"
     try:  # sem consola UTF-8 (atalho, pipe), o print com "→" rebentava o arranque
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
